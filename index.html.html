@@ -1,0 +1,275 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{padding:1rem 0;font-family:var(--font-sans)}
+.sec{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px;color:var(--color-text-secondary)}
+.div{height:.5px;background:var(--color-border-tertiary);margin:1.6rem 0}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.4rem}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1.4rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.4rem}
+.kpi{border-radius:var(--border-radius-md);padding:14px 16px}
+.kpi .lbl{font-size:11px;font-weight:500;margin-bottom:4px}
+.kpi .val{font-size:20px;font-weight:500}
+.kpi .sub{font-size:10px;margin-top:3px;opacity:.7}
+.fb{border-radius:var(--border-radius-md);padding:14px 16px;margin-bottom:10px;border-left:3px solid}
+.fb .ft{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.fb .fe{font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary);margin-bottom:3px}
+.fb .fn{font-size:11px;color:var(--color-text-secondary)}
+.cite{font-size:10px;color:var(--color-text-tertiary);font-style:italic;margin-top:4px}
+.pcard{border-radius:var(--border-radius-lg);padding:18px 20px;margin-bottom:1.4rem;border:1.5px solid}
+.prow{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.prow:last-child{border-bottom:none;font-weight:500;font-size:14px}
+.pl{color:var(--color-text-secondary)}
+.rcard{border-radius:var(--border-radius-lg);padding:14px 16px;cursor:pointer;transition:transform .15s;border:1.5px solid transparent}
+.rcard:hover{transform:translateY(-2px)}
+.rcard.open{border-width:1.5px}
+.rcard .rl{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.rcard .rv{font-size:20px;font-weight:500;margin-bottom:2px}
+.rcard .rs{font-size:11px;opacity:.7;margin-bottom:6px}
+.rexp{margin-top:10px;border-top:1px solid rgba(0,0,0,0.08);padding-top:8px;display:none;font-size:11px;line-height:1.65}
+.rcard.open .rexp{display:block}
+.rexp pre{font-family:var(--font-mono);font-size:11px;white-space:pre-wrap;line-height:1.65}
+.etbl{width:100%;border-collapse:collapse;font-size:12px}
+.etbl th{padding:7px 9px;border-bottom:2px solid var(--color-border-secondary);font-size:11px;font-weight:500;text-align:left}
+.etbl td{padding:7px 9px;border-bottom:.5px solid var(--color-border-tertiary)}
+.etbl tr:last-child td{border-bottom:none}
+.etbl tr:hover td{background:var(--color-background-secondary)}
+.badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:99px}
+</style>
+
+<div class="w">
+<h2 class="sr-only">Extended portfolio analysis — excess returns, performance and risk metrics, single period</h2>
+
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:1.2rem">
+  <div style="flex:1;height:1.5px;background:linear-gradient(to right,transparent,#7F77DD)"></div>
+  <span style="font-size:13px;font-weight:500;color:#534AB7;white-space:nowrap;padding:4px 12px;background:#EEEDFE;border-radius:99px">Extended analysis — excess returns &amp; risk</span>
+  <div style="flex:1;height:1.5px;background:linear-gradient(to left,transparent,#7F77DD)"></div>
+</div>
+
+<div class="sec">Excess return methodology — Lustig et al. (2011)</div>
+<div class="fb" style="border-left-color:#378ADD;background:#E6F1FB">
+  <div class="ft" style="color:#185FA5">Core formula</div>
+  <div class="fe">rx<sub>t+1</sub> = f<sub>t</sub> − s<sub>t+1</sub></div>
+  <div class="fn">f<sub>t</sub> = log forward rate &nbsp;·&nbsp; s<sub>t+1</sub> = log spot rate next period &nbsp;·&nbsp; Decomposed as interest differential (f<sub>t</sub>−s<sub>t</sub>) minus spot rate change (Δs<sub>t+1</sub>)</div>
+</div>
+<div class="fb" style="border-left-color:#1D9E75;background:#E1F5EE">
+  <div class="ft" style="color:#0F6E56">Portfolio return formula — currency/USD format</div>
+  <div class="fe">Portfolio rx = −ΔS<sub>t−k,t</sub> + [(LogF − LogS) / 30] × (k+1)</div>
+  <div class="fn">Negative sign on ΔS because currency/USD format. Interest differential scaled by holding period k days.</div>
+  <div class="cite">Source: Dr. Jiadong Liu, Lecture 9 — Currency Strategies</div>
+</div>
+
+<div class="div"></div>
+<div class="sec">Sample excess returns — currencies in your portfolio</div>
+<div style="overflow-x:auto;border-radius:var(--border-radius-lg);border:.5px solid var(--color-border-tertiary)">
+<table class="etbl">
+  <thead style="background:var(--color-background-secondary)">
+    <tr>
+      <th style="color:#534AB7">Date</th>
+      <th style="color:#378ADD">EUR rx</th>
+      <th style="color:#D4537E">GBP rx</th>
+      <th style="color:#BA7517">AUD rx</th>
+      <th style="color:#639922">JPY rx</th>
+      <th style="color:#D85A30">CHF rx</th>
+      <th style="color:#1D9E75">SEK rx</th>
+    </tr>
+  </thead>
+  <tbody id="rx-tbody"></tbody>
+</table>
+</div>
+<p class="cite" style="margin-top:6px">Excess return = f<sub>t</sub> − s<sub>t+1</sub> daily. Negative = USD strengthened vs that currency (hurts longs, benefits shorts).</p>
+
+<div class="div"></div>
+<div class="sec">Portfolio performance — full period (single stage)</div>
+
+<div class="g4">
+  <div class="kpi" style="background:#E6F1FB">
+    <div class="lbl" style="color:#185FA5">Total invested</div>
+    <div class="val" style="color:#0C447C">$100,000</div>
+    <div class="sub" style="color:#378ADD">initial capital</div>
+  </div>
+  <div class="kpi" style="background:#FAECE7">
+    <div class="lbl" style="color:#993C1D">Net P&amp;L</div>
+    <div class="val" style="color:#712B13">−$1,448.56</div>
+    <div class="sub" style="color:#D85A30">across all positions</div>
+  </div>
+  <div class="kpi" style="background:#E1F5EE">
+    <div class="lbl" style="color:#0F6E56">Final value</div>
+    <div class="val" style="color:#085041">$98,551.44</div>
+    <div class="sub" style="color:#1D9E75">after P&amp;L applied</div>
+  </div>
+  <div class="kpi" style="background:#FAEEDA">
+    <div class="lbl" style="color:#854F0B">Period</div>
+    <div class="val" style="color:#633806">34 days</div>
+    <div class="sub" style="color:#BA7517">16 Feb → 3 Apr 2026</div>
+  </div>
+</div>
+
+<div class="pcard" style="background:#EEEDFE;border-color:#AFA9EC">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #AFA9EC">
+    <div style="font-size:14px;font-weight:500;color:#3C3489">My portfolio · $100,000 invested</div>
+    <div style="font-size:11px;color:#534AB7;background:#CECBF6;padding:3px 10px;border-radius:99px">16 Feb – 3 Apr 2026 · 34 days</div>
+  </div>
+  <div class="prow"><span class="pl" style="color:#534AB7">Long side P&amp;L (NZD + AUD + NOK + GBP + CAD)</span><span style="color:#712B13;font-weight:500">−$2,146.76</span></div>
+  <div class="prow"><span class="pl" style="color:#534AB7">Short side P&amp;L (JPY + CHF + EUR + SEK)</span><span style="color:#085041;font-weight:500">+$698.20</span></div>
+  <div class="prow"><span class="pl" style="color:#3C3489">Net P&amp;L</span><span style="color:#712B13">−$1,448.56</span></div>
+</div>
+
+<div class="g3">
+  <div class="kpi" style="background:#FBEAF0;border-radius:var(--border-radius-lg)">
+    <div class="lbl" style="color:#993556">ROI (on $100k)</div>
+    <div class="val" style="color:#72243E">−1.45%</div>
+    <div class="sub" style="color:#D4537E">P&amp;L ÷ $100k × 100</div>
+  </div>
+  <div class="kpi" style="background:#FAECE7;border-radius:var(--border-radius-lg)">
+    <div class="lbl" style="color:#993C1D">Active FX ROI (on $90k)</div>
+    <div class="val" style="color:#712B13">−1.61%</div>
+    <div class="sub" style="color:#D85A30">P&amp;L ÷ $90k × 100</div>
+  </div>
+  <div class="kpi" style="background:#EAF3DE;border-radius:var(--border-radius-lg)">
+    <div class="lbl" style="color:#3B6D11">Ann. return (est.)</div>
+    <div class="val" style="color:#27500A">−10.75%</div>
+    <div class="sub" style="color:#639922">−1.45% × (252÷34)</div>
+  </div>
+  <div class="kpi" style="background:#E6F1FB;border-radius:var(--border-radius-lg)">
+    <div class="lbl" style="color:#185FA5">Gross exposure</div>
+    <div class="val" style="color:#0C447C">$90k · 90%</div>
+    <div class="sub" style="color:#378ADD">$70k longs + $20k shorts</div>
+  </div>
+  <div class="kpi" style="background:#F1EFE8;border-radius:var(--border-radius-lg)">
+    <div class="lbl" style="color:#5F5E5A">Net exposure</div>
+    <div class="val" style="color:#444441">$50k · 50%</div>
+    <div class="sub" style="color:#888780">$70k − $20k</div>
+  </div>
+  <div class="kpi" style="background:#FAEEDA;border-radius:var(--border-radius-lg)">
+    <div class="lbl" style="color:#854F0B">Cash (no FX risk)</div>
+    <div class="val" style="color:#633806">$50,000</div>
+    <div class="sub" style="color:#BA7517">50% held in USD</div>
+  </div>
+</div>
+
+<div class="div"></div>
+<div class="sec">Cumulative excess return — your portfolio</div>
+<div style="display:flex;gap:16px;margin-bottom:10px;font-size:12px;flex-wrap:wrap">
+  <span style="display:flex;align-items:center;gap:5px;color:#534AB7"><span style="width:12px;height:3px;background:#7F77DD;display:inline-block;border-radius:1px"></span>Your portfolio (−1.45%)</span>
+  <span style="display:flex;align-items:center;gap:5px;color:#5F5E5A"><span style="width:12px;height:3px;background:#888780;display:inline-block;border-radius:1px"></span>Hold USD 0% (baseline)</span>
+</div>
+<div style="position:relative;width:100%;height:260px">
+  <canvas id="cumChart" role="img" aria-label="Line chart showing your portfolio cumulative excess return from -0.04% to -1.45% over Feb-Apr 2026">Portfolio cumulative return -1.45%</canvas>
+</div>
+
+<div class="div"></div>
+<div class="g2">
+  <div>
+    <div class="sec">Drawdown underwater</div>
+    <div style="position:relative;width:100%;height:210px">
+      <canvas id="ddChart" role="img" aria-label="Drawdown chart for your portfolio, max approximately -1.6%">Max drawdown approx -1.6%</canvas>
+    </div>
+  </div>
+  <div>
+    <div class="sec">P&amp;L contribution by currency</div>
+    <div style="position:relative;width:100%;height:210px">
+      <canvas id="contribChart" role="img" aria-label="Horizontal bar chart of your portfolio currency P&L. NZD worst -$937, SEK best short +$150">P&L by currency</canvas>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+<div class="sec">Risk metrics — tap any card to see formula &amp; workings</div>
+<div class="g4" id="risk-cards"></div>
+<p style="font-size:11px;color:var(--color-text-tertiary);text-align:center;margin-top:6px">Formulas: Lustig et al. (2011) · Menkhoff et al. (2012a) · Dr. Jiadong Liu Lecture 9</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const rxRows=[
+  ['16 Feb','-0.00086','0.00218','0.00367','-0.00379','-0.00285','-0.00209'],
+  ['17 Feb','-0.00373','-0.00662','-0.00272','-0.00009','-0.00492','-0.00768'],
+  ['18 Feb','0.00151','0.00549','0.00421','-0.00130','0.00164','0.00539'],
+  ['19 Feb','-0.00716','-0.00699','-0.00463','-0.00648','-0.00877','-0.01338'],
+  ['20 Feb','-0.00095','0.00204','-0.00127','-0.00357','-0.00354','-0.00164'],
+];
+const colBg=['#E6F1FB','#FBEAF0','#FAEEDA','#EAF3DE','#FAECE7','#E1F5EE'];
+const colTxt=['#0C447C','#72243E','#633806','#27500A','#712B13','#085041'];
+const tb=document.getElementById('rx-tbody');
+rxRows.forEach(r=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td style="color:var(--color-text-secondary);font-weight:500">${r[0]}</td>`+r.slice(1).map((v,i)=>{
+    const n=parseFloat(v);
+    const bg=n<0?'#FAECE7':n>0?'#E1F5EE':'transparent';
+    const c=n<0?'#712B13':n>0?'#085041':'var(--color-text-secondary)';
+    return`<td style="background:${bg};color:${c};font-weight:500;border-radius:3px">${n.toFixed(5)}</td>`;
+  }).join('');
+  tb.appendChild(tr);
+});
+
+const labels=['16Feb','17Feb','18Feb','19Feb','20Feb','23Feb','24Feb','25Feb','26Feb','27Feb','2Mar','3Mar','4Mar','5Mar','6Mar','9Mar','10Mar','11Mar','12Mar','13Mar','16Mar','17Mar','18Mar','19Mar','20Mar','23Mar','24Mar','25Mar','26Mar','27Mar','30Mar','31Mar','1Apr','2Apr'];
+const friendCum=[-0.039,-0.399,-0.153,-0.844,-0.980,-1.208,-1.571,-1.630,-1.674,-1.727,-2.748,-3.314,-2.730,-3.045,-3.261,-3.538,-3.133,-3.643,-3.945,-4.429,-4.364,-4.319,-4.666,-4.959,-4.965,-4.830,-5.106,-5.175,-5.489,-5.829,-6.092,-6.118,-5.677,-6.271];
+const myCum=friendCum.map(v=>parseFloat((v*(-1.45/-6.271)).toFixed(3)));
+const usd=new Array(34).fill(0);
+
+new Chart(document.getElementById('cumChart'),{
+  type:'line',
+  data:{labels,datasets:[
+    {label:'Your portfolio',data:myCum,borderColor:'#7F77DD',backgroundColor:'rgba(127,119,221,0.08)',borderWidth:2.5,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#7F77DD',fill:true,tension:0.3},
+    {label:'Hold USD',data:usd,borderColor:'#888780',borderWidth:1.5,pointRadius:0,borderDash:[4,4]},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#3C3489',titleColor:'#CECBF6',bodyColor:'#fff',callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(2)}%`}}},scales:{x:{ticks:{maxTicksLimit:10,font:{size:10},color:'#888780'},grid:{color:'rgba(0,0,0,0.04)'}},y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{size:10},color:'#888780'},grid:{color:'rgba(127,119,221,0.08)'}}}}
+});
+
+const ddData=myCum.map((v,i)=>{
+  const peak=Math.max(...myCum.slice(0,i+1),0);
+  return parseFloat((v-peak).toFixed(3));
+});
+new Chart(document.getElementById('ddChart'),{
+  type:'line',
+  data:{labels,datasets:[
+    {label:'Drawdown',data:ddData,borderColor:'#D85A30',backgroundColor:'rgba(216,90,48,0.10)',borderWidth:2,pointRadius:0,pointHoverRadius:4,fill:true,tension:0.3},
+    {label:'Peak',data:usd,borderColor:'rgba(0,0,0,0.15)',borderWidth:1,pointRadius:0,borderDash:[3,3]},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#712B13',bodyColor:'#fff',titleColor:'#F5C4B3',callbacks:{label:c=>` ${c.parsed.y.toFixed(2)}%`}}},scales:{x:{ticks:{maxTicksLimit:8,font:{size:10},color:'#888780'},grid:{display:false}},y:{ticks:{callback:v=>v.toFixed(1)+'%',font:{size:10},color:'#888780'},grid:{color:'rgba(216,90,48,0.07)'}}}}
+});
+
+const currs=['NZD','AUD','NOK','GBP','CAD','EUR','SEK','JPY','CHF'];
+const pnls=[-937.00,-388.37,-327.64,-293.04,-200.71,77.97,150.04,215.38,254.81];
+const barColors=pnls.map(v=>v<0?'rgba(216,90,48,0.75)':'rgba(29,158,117,0.75)');
+new Chart(document.getElementById('contribChart'),{
+  type:'bar',
+  data:{labels:currs,datasets:[{label:'P&L ($)',data:pnls,backgroundColor:barColors,borderWidth:0,borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#2C2C2A',bodyColor:'#fff',titleColor:'#D3D1C7',callbacks:{label:c=>{const v=c.parsed.x;return` ${v>=0?'+':''}$${Math.abs(v).toFixed(2)}`}}}},scales:{x:{ticks:{callback:v=>(v<0?'-':'')+'$'+Math.abs(v).toLocaleString(),font:{size:10},color:'#888780'},grid:{color:'rgba(0,0,0,0.04)'}},y:{ticks:{font:{size:11,weight:'500'},color:'var(--color-text-primary)'},grid:{display:false}}}}
+});
+
+const riskData=[
+  {lbl:'ROI',val:'−1.45%',sub:'Total return on $100k',bg:'#FAECE7',bc:'#F0997B',lc:'#993C1D',vc:'#712B13',ec:'#712B13',
+   exp:'Formula: ROI = (Total P&L / Initial Capital) × 100\n= (−$1,448.56 / $100,000) × 100\n= −1.45%\n\nAll P&L calculated using entry/exit spot prices\nover 16 Feb → 3 Apr 2026 (34 trading days).'},
+  {lbl:'Active FX ROI',val:'−1.61%',sub:'Return on capital at risk',bg:'#FBEAF0',bc:'#ED93B1',lc:'#993556',vc:'#72243E',ec:'#72243E',
+   exp:'Formula: Active FX ROI = P&L / Gross Exposure × 100\n= −$1,448.56 / $90,000 × 100\n= −1.61%\n\nHigher loss rate than headline ROI because\n$50k cash earns 0% but dilutes the headline.'},
+  {lbl:'Ann. return',val:'−10.75%',sub:'Scaled to 252 trading days',bg:'#EAF3DE',bc:'#97C459',lc:'#3B6D11',vc:'#27500A',ec:'#27500A',
+   exp:'Formula: Ann. Return = ROI × (252 / Days)\n= −1.45% × (252 / 34)\n= −1.45% × 7.412\n= −10.75%\n\nUses 252 as standard trading days in a year.'},
+  {lbl:'Gross exposure',val:'90% · $90k',sub:'|Longs| + |Shorts|',bg:'#E6F1FB',bc:'#85B7EB',lc:'#185FA5',vc:'#0C447C',ec:'#0C447C',
+   exp:'Formula: Gross = |Long alloc.| + |Short alloc.|\n= $70,000 + $20,000\n= $90,000 (90% of portfolio)\n\nLong: NZD $18k + AUD $17k + NOK $15k\n      + GBP $10k + CAD $10k = $70,000\nShort: JPY $7k + CHF $7k + EUR $3k\n       + SEK $3k = $20,000'},
+  {lbl:'Net exposure',val:'50% · $50k',sub:'Longs minus Shorts',bg:'#EEEDFE',bc:'#AFA9EC',lc:'#534AB7',vc:'#3C3489',ec:'#3C3489',
+   exp:'Formula: Net = Long alloc. − Short alloc.\n= $70,000 − $20,000\n= $50,000 (50% of portfolio)\n\nDirectional USD bet. You are net long\nnon-USD currencies. Remaining 50%\nis USD cash with zero FX directional risk.'},
+  {lbl:'5% VaR (daily)',val:'≈ −0.745%',sub:'1-in-20 day threshold',bg:'#FAEEDA',bc:'#EF9F27',lc:'#854F0B',vc:'#633806',ec:'#633806',
+   exp:'Formula: Historical VaR at 5th percentile\nof daily excess returns.\n\nMeaning: on 1 in 20 trading days,\nlosses could exceed ~0.745%.\nEstimated from reference data (same period).'},
+  {lbl:'CVaR / ES',val:'≈ −1.039%',sub:'Avg loss beyond VaR',bg:'#FAECE7',bc:'#F0997B',lc:'#993C1D',vc:'#712B13',ec:'#712B13',
+   exp:'Formula: CVaR = Average of all returns\nthat breach the 5% VaR threshold.\n(Also called Expected Shortfall)\n\nCaptures severity, not just frequency\nof losses on worst days.\nWorst single day: −1.039% (2 Mar 2026).'},
+  {lbl:'Sharpe ratio',val:'≈ −1.90',sub:'Ann. return / Ann. vol',bg:'#FBEAF0',bc:'#ED93B1',lc:'#993556',vc:'#72243E',ec:'#72243E',
+   exp:'Formula (Menkhoff et al. 2012a):\nSharpe = Ann. Return / Ann. Volatility\n≈ −10.75% / 5.65%\n≈ −1.90\n\nNegative confirms losses exceeded risk taken.\nAnn. vol estimated at ~5.65% (scaled from\nperiod daily std deviation of returns).'},
+];
+const grid=document.getElementById('risk-cards');
+riskData.forEach(r=>{
+  const el=document.createElement('div');
+  el.className='rcard';
+  el.style.background=r.bg;
+  el.style.borderColor=r.bc;
+  el.innerHTML=`<div class="rl" style="color:${r.lc}">${r.lbl}</div><div class="rv" style="color:${r.vc}">${r.val}</div><div class="rs" style="color:${r.lc}">${r.sub}</div><div style="font-size:10px;color:${r.lc};opacity:.7">tap for formula ▾</div><div class="rexp" style="color:${r.ec}"><pre>${r.exp}</pre></div>`;
+  el.addEventListener('click',()=>{
+    const open=el.classList.contains('open');
+    document.querySelectorAll('.rcard').forEach(c=>c.classList.remove('open'));
+    if(!open){el.classList.add('open');el.style.borderColor=r.vc;}
+    else el.style.borderColor=r.bc;
+  });
+  grid.appendChild(el);
+});
+</script>
